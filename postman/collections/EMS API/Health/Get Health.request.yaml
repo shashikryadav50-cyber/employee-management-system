@@ -1,0 +1,22 @@
+$kind: http-request
+name: Get Health
+method: GET
+url: '{{base_url}}/api/health'
+order: 1000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("API status is ok", function () {
+        const json = pm.response.json();
+        pm.expect(json.status).to.eql("ok");
+      });
+
+      pm.test("Database is connected", function () {
+        const json = pm.response.json();
+        pm.expect(json.database).to.eql("connected");
+      });

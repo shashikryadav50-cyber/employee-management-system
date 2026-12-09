@@ -1,0 +1,24 @@
+$kind: http-request
+name: Get CSRF Token
+method: GET
+url: '{{base_url}}/api/auth/csrf'
+order: 1000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status is 200", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Returns a valid CSRF token", function () {
+        const json = pm.response.json();
+        pm.expect(json.success).to.be.true;
+        pm.expect(json.data.csrfToken).to.be.a("string").with.lengthOf(64);
+      });
+
+      const json = pm.response.json();
+      if (json.data && json.data.csrfToken) {
+        pm.environment.set("csrfToken", json.data.csrfToken);
+        console.log("CSRF token saved to environment.");
+      }

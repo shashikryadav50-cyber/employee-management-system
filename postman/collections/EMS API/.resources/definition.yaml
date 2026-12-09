@@ -1,0 +1,9 @@
+$kind: collection
+description: |-
+  Employee Management System — Auth and Health endpoints running at {{base_url}}
+
+  [http://localhost:5000](http://localhost:5000)
+auth:
+  - id: 64ae027e-3b4b-488a-8fc7-e42e96769997
+    type: basic
+    name: Basic Auth

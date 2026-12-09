@@ -1,0 +1,22 @@
+name: EMS Local
+values:
+  - key: base_url
+    value: 'http://localhost:5000'
+    type: default
+    enabled: true
+  - key: email
+    value: ''
+    type: default
+    enabled: true
+  - key: password
+    value: ''
+    type: secret
+    enabled: true
+  - key: csrfToken
+    value: ''
+    type: default
+    enabled: true
+  - key: newPassword
+    value: ''
+    type: secret
+    enabled: true
